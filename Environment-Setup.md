@@ -1,7 +1,4 @@
-# Knowledge base
-
-## Requirements to run the daemon (zixxd) on Ubuntu 16.04 x64
-
+# Requirements to run the daemon (zixxd) on Ubuntu 16.04 x64
 After installing the OS, with super-user permissions, follow the steps below:
 
 ``apt update``
