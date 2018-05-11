@@ -21,7 +21,9 @@ After installing the OS, with super-user permissions, follow the steps below:
 
 
 ## Getting Mac OS (OSX) wallet running on High Sierra (10.13):
-If the wallet is running into dependency issues, it could be caused by the lack of shared libraries. To address this, follow the install brew and run the command below. 
+If the wallet is running into dependency issues, it could be caused by the lack of shared libraries. To address this, follow the commands below.
+
+```/usr/bin/ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"```  
 
 ``brew install autoconf automake berkeley-db4 libtool boost miniupnpc openssl pkg-config protobuf libevent qt``
 
