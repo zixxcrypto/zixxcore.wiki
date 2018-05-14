@@ -1,54 +1,54 @@
 # install [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) first. \n
 
-apt-get update 
+	apt-get update 
 
-apt-get install nano htop ufw fail2ban -y 
+	apt-get install nano htop ufw fail2ban -y 
 
 #install linux masternode
 
-cd
+	cd
 
-wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
+	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
 
-wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixx-cli
+	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixx-cli
 
-chmod +x zixxd zixx-cli
+	chmod +x zixxd zixx-cli
 
-./zixxd -daemon
+	./zixxd -daemon
 
 # wait a few minutes for the wallet to be built
 
-./zixx-cli masternode genkey
+	./zixx-cli masternode genkey
 
 #save gen key  to a text file on your windows machine
 
-./zixx-cli stop
+	./zixx-cli stop
 
-nano .zixx/zixx.conf
+	nano .zixx/zixx.conf
 
 #in the file that opens type the following
 
-masternode=1
+	masternode=1
 
-masternodeprivkey=[THE GEN KEY YOU SAVED]
+	masternodeprivkey=[THE GEN KEY YOU SAVED]
 
-bind=[YOUR VPS IPV4 ADDRESS]
+	bind=[YOUR VPS IPV4 ADDRESS]
 
-rpcport=[ANY LOCALLY UNIQUE RPC PORT, EG: 1234]
+	rpcport=[ANY LOCALLY UNIQUE RPC PORT, EG: 1234]
 
-rpcuser=[long random string you dont need to remember]
+	rpcuser=[long random string you dont need to remember]
 
-rpcpassword=[long random string you dont need to remember]
+	rpcpassword=[long random string you dont need to remember]
 
-server=1
+	server=1
 
 #hit ctrl-x , y then enter to save and exit nano
 
-./zixxd -daemon 
+	./zixxd -daemon 
 
 #now we add a crontab task so that your masternode will restart if your vps gets rebooted, and fix the sentinel bug
 
-crontab -e
+	crontab -e
 
 #select option 2 (Nano) if this is the first time you have run crontab
 
@@ -56,7 +56,7 @@ crontab -e
 
 #paste in the following
 
-@reboot ./zixxd -daemon
+	@reboot ./zixxd -daemon
 
 #be sure to add two blank lines on the crontab file after the last command
 
@@ -64,7 +64,7 @@ crontab -e
 
 #finally set a watch, so you can easily see when you masternode starts working
 
-watch ./zixx-cli masternode status
+	watch ./zixx-cli masternode status
 
 
 #once you finish the next section this will change to “Masternode started”
