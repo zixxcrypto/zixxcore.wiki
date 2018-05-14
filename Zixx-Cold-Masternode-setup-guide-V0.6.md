@@ -1,4 +1,4 @@
-# install [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) first. 
+# Follow the  [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. once that is done, complete the following steps.
 
 	apt-get update 
 
