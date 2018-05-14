@@ -1,7 +1,7 @@
-# install [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) first. 
+# install [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) first. \n
 
-apt-get update
-apt-get install nano htop ufw fail2ban -y
+apt-get update \n
+apt-get install nano htop ufw fail2ban -y \n
 #install linux masternode
 cd
 wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
