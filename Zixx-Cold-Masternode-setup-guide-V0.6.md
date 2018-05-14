@@ -1,10 +1,10 @@
-# install [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) first. \n
+# install [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) first. 
 
 	apt-get update 
 
 	apt-get install nano htop ufw fail2ban -y 
 
-#install linux masternode
+# install linux masternode
 
 	cd
 
@@ -20,13 +20,13 @@
 
 	./zixx-cli masternode genkey
 
-#save gen key  to a text file on your windows machine
+# save gen key  to a text file on your windows machine
 
 	./zixx-cli stop
 
 	nano .zixx/zixx.conf
 
-#in the file that opens type the following
+# in the file that opens type the following
 
 	masternode=1
 
@@ -42,34 +42,34 @@
 
 	server=1
 
-#hit ctrl-x , y then enter to save and exit nano
+# hit ctrl-x , y then enter to save and exit nano
 
 	./zixxd -daemon 
 
-#now we add a crontab task so that your masternode will restart if your vps gets rebooted, and fix the sentinel bug
+# now we add a crontab task so that your masternode will restart if your vps gets rebooted, and fix the sentinel bug
 
 	crontab -e
 
-#select option 2 (Nano) if this is the first time you have run crontab
+# select option 2 (Nano) if this is the first time you have run crontab
 
-#hold the down arrow untill you come to the bottom of the file
+# hold the down arrow untill you come to the bottom of the file
 
-#paste in the following
+# paste in the following
 
 	@reboot ./zixxd -daemon
 
-#be sure to add two blank lines on the crontab file after the last command
+# be sure to add two blank lines on the crontab file after the last command
 
-#hit ctrl-x , y then enter to save and exit nano
+# hit ctrl-x , y then enter to save and exit nano
 
-#finally set a watch, so you can easily see when you masternode starts working
+# finally set a watch, so you can easily see when you masternode starts working
 
 	watch ./zixx-cli masternode status
 
 
-#once you finish the next section this will change to “Masternode started”
+# once you finish the next section this will change to “Masternode started”
 
-#to exit the watch hit ctrl+c
+# to exit the watch hit ctrl+c
 
 ####################################
 
@@ -89,7 +89,7 @@ There is a bug in 16.01 which means that the final number, the tx index, is alwa
 
 you can also change the masternode label if you like.
 
- Save and restart your wallet
+Save and restart your wallet
 
 You will need to wait until the coins hit 15 confirmations before you can start it. This will take around half an hour.
 
