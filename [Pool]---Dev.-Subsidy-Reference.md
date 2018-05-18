@@ -1,5 +1,5 @@
 ## Introduction
-As described on the announcement, ZIXX contains a mechanism to ensure continuous development through the generation of a subsidy created after a block is mined. To ensure a fair distribution between all the available development accounts, a deterministic mechanism was put in place to elect a winner based on the block height.
+As described in the announcement, ZIXX contains a mechanism to ensure continuous development through the generation of a subsidy created after a block is mined. To ensure a fair distribution between all the available development accounts, a deterministic mechanism was put in place to elect a winner based on the block height.
 
 One of the positive aspects of this approach, as stated above, is the mitigation of payment preference, however there are also a set of drawbacks, amongst them an addition to the logic of mining pools, and having a specific transaction added to a newly mined block.
 
@@ -65,7 +65,7 @@ An example retrieved from the **testnet** shows the subsidy at the bottom:
       }
     }
 
-In this particular case, the dev. subsidy to be paid to (yTpTYqeUKhMHw6mDi8HY49DTUqA67HqnwE) is 0.5 XZX.
+In this particular case, the dev. subsidy to be paid to _yTpTYqeUKhMHw6mDi8HY49DTUqA67HqnwE_ is 0.5 XZX.
 
 ## Reference implementation
 To simplify the process of rolling out those changes, we have provided a reference implementation for NOMP compatible pools. The changes made are present in the [repository](https://github.com/zixxcrypto/zixx-node-stratum-pool), and there is supporting documentation on that page.
