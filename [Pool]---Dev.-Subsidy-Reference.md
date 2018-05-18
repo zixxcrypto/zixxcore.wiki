@@ -3,7 +3,7 @@ As described in the announcement, ZIXX contains a mechanism to ensure continuous
 
 One of the positive aspects of this approach, as stated above, is the mitigation of payment preference, however there are also a set of drawbacks, amongst them an addition to the logic of mining pools, and having a specific _extra_ transaction added to a newly mined block.
 
-As to simplify configuration on the pool side and ensure that changes to this logic are propagated gracefully amongst all the peers using the latest daemon/wallet, we have provided the meta-information associated with this transaction through the _getblocktemplate_ RPC call, as shown below.
+As to simplify configuration on the pool side and to ensure that changes to this logic are propagated gracefully amongst all the peers using the latest daemon/wallet, we have provided the meta-information associated with this transaction through the _getblocktemplate_ RPC call, as shown below.
 
 ## Implementation & RPC Changes
 During the nominal operation of a generic mining pool, the _getblocktemplate_ method is regularly used to retrieve information about the candidate block to be mined. The return value of this method - a JSON entity - contains several entries which indicate the state of superblocks, which masternode to pay, and if said payment should be enforced. Following up on the same approach, we have added flags to describe how to address the subsidy. Those flags are:
