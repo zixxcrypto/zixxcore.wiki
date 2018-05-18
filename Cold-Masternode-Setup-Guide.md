@@ -1,66 +1,51 @@
-# Follow the  [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. once that is done, complete the following steps.
-
+## Follow the [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. Once that is done, complete the following steps.
 	apt-get update 
-
 	apt-get install nano htop ufw fail2ban -y 
 
-# install linux masternode
-
+## Install the GNU/Linux wallet and RPC client file.
 	cd
-
 	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
-
 	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixx-cli
-
-	chmod +x zixxd zixx-cli
-
+	chmod +x zixx{d,-cli}
 	./zixxd -daemon
 
-# wait a few minutes for the wallet to be built
-
+This process can take a few minutes... but once complete, run the command below to generate your masternode's private key.
 	./zixx-cli masternode genkey
 
-# save gen key  to a text file on your windows machine
+Save this key to a **safe** text file on your **local** machine.
 
+## Stop the local Zixx daemon first, since we will be changing the configuration file.
 	./zixx-cli stop
 
+## Change the Zixx configuration file to add information about your masternode
 	nano .zixx/zixx.conf
 
-# in the file that opens type the following
-
+## Add the following contents.
 	masternode=1
-
 	masternodeprivkey=[THE GEN KEY YOU SAVED]
-
+	server=1
 	bind=[YOUR VPS IPV4 ADDRESS]
-
-	rpcport=[ANY LOCALLY UNIQUE RPC PORT, EG: 1234]
-
+	rpcport=[ANY LOCALLY UNIQUE HIGH PORT, EG: 1234]
 	rpcuser=[long random string you dont need to remember]
-
 	rpcpassword=[long random string you dont need to remember]
 
-	server=1
+Save the file by pressing Ctrl-O, and quit by pressing Ctrl-X
 
-# hit ctrl-x , y then enter to save and exit nano
-
+## Restart the Zixx daemon. It should load the new configuration entries changed above.
 	./zixxd -daemon 
 
-# now we add a crontab task so that your masternode will restart if your vps gets rebooted, and fix the sentinel bug
 
+## To ensure your Masternode restarts with your VPS/Linux machine, a _cron_ entry should be added to your Linux system.
 	crontab -e
 
-# select option 2 (Nano) if this is the first time you have run crontab
+Select the option 2 (nano) if this is your first time running this editor.
 
-# hold the down arrow untill you come to the bottom of the file
-
-# paste in the following
-
+## Navigate to the bottom of the file and paste the following:
 	@reboot ./zixxd -daemon
 
-# be sure to add two blank lines on the crontab file after the last command
+It's important to add **two blank lines** at the end of the file!
 
-# hit ctrl-x , y then enter to save and exit nano
+## Save your cron entries by pressing Ctrl-O and quit by pressing Ctrl-X
 
 # finally set a watch, so you can easily see when you masternode starts working
 
