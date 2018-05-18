@@ -1,7 +1,7 @@
 ## Introduction
 As described in the announcement, ZIXX contains a mechanism to ensure continuous development through the generation of a subsidy created after a block is mined. To ensure a fair distribution between all the available development accounts, a deterministic mechanism was put in place to elect a winner based on the block height.
 
-One of the positive aspects of this approach, as stated above, is the mitigation of payment preference, however there are also a set of drawbacks, amongst them an addition to the logic of mining pools, and having a specific transaction added to a newly mined block.
+One of the positive aspects of this approach, as stated above, is the mitigation of payment preference, however there are also a set of drawbacks, amongst them an addition to the logic of mining pools, and having a specific _extra_ transaction added to a newly mined block.
 
 As to simplify configuration on the pool side and ensure that changes to this logic are propagated gracefully amongst all the peers using the latest daemon/wallet, we have provided the meta-information associated with this transaction through the _getblocktemplate_ RPC call, as shown below.
 
