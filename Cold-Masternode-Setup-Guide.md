@@ -1,8 +1,8 @@
-## Follow the [Dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. Once that is done, complete the following steps.
+## Follow the [dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. Once that is done, complete the following steps.
 	apt-get update 
 	apt-get install nano htop ufw fail2ban -y 
 
-## Install the GNU/Linux wallet and RPC client file.
+## Retrieving the GNU/Linux wallet and RPC clients:
 	cd
 	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
 	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixx-cli
@@ -14,13 +14,14 @@ This process can take a few minutes... but once complete, run the command below 
 
 Save this key to a **safe** text file on your **local** machine.
 
-## Stop the local Zixx daemon first, since we will be changing the configuration file.
+## Preparing the configuration file
+Stop the local Zixx daemon first, since we will be changing the configuration file.
 	./zixx-cli stop
 
-## Change the Zixx configuration file to add information about your masternode
+Change the Zixx configuration file to add information about your masternode
 	nano .zixx/zixx.conf
 
-## Add the following contents.
+Once the editor opens, add the following contents.
 	masternode=1
 	masternodeprivkey=[THE GEN KEY YOU SAVED]
 	server=1
@@ -31,30 +32,27 @@ Save this key to a **safe** text file on your **local** machine.
 
 Save the file by pressing Ctrl-O, and quit by pressing Ctrl-X
 
-## Restart the Zixx daemon. It should load the new configuration entries changed above.
+Restart the Zixx daemon. It should load the new configuration entries changed above.
 	./zixxd -daemon 
 
-
-## To ensure your Masternode restarts with your VPS/Linux machine, a _cron_ entry should be added to your Linux system.
+## High-Availability/Restart mechanism
+To ensure your Masternode restarts with your VPS/Linux machine, a _cron_ entry should be added to your Linux system.
 	crontab -e
 
 Select the option 2 (nano) if this is your first time running this editor.
 
-## Navigate to the bottom of the file and paste the following:
+Navigate to the bottom of the file and paste the following:
 	@reboot ./zixxd -daemon
 
 It's important to add **two blank lines** at the end of the file!
+Save your cron entries by following the previous steps; that is, by pressing Ctrl-O and quit by pressing Ctrl-X
 
-## Save your cron entries by pressing Ctrl-O and quit by pressing Ctrl-X
-
-# finally set a watch, so you can easily see when you masternode starts working
-
+## Optional Step - Verification
+To ensure your Masternode is working as expected, we can use the Linux tool _watch_ to poll the state of the masternode until we confirm it's functional. To do so, we can use the command below:
 	watch ./zixx-cli masternode status
 
-
-# once you finish the next section this will change to “Masternode started”
-
-# to exit the watch hit ctrl+c
+Once it shows "Masternode Started", we are live!
+To exit the _watch_ command, press Crtl-c.
 
 ####################################
 
