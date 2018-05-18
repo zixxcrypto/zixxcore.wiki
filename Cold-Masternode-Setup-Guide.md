@@ -22,7 +22,7 @@ Stop the local Zixx daemon first, since we will be changing the configuration fi
 Change the Zixx configuration file to add information about your masternode
 	nano .zixx/zixx.conf
 
-Once the editor opens, add the following contents.
+Once the editor opens, add the following contents:
 	masternode=1
 	masternodeprivkey=[THE GEN KEY YOU SAVED]
 	server=1
