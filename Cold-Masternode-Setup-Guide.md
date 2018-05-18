@@ -1,9 +1,10 @@
-## Follow the [dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. Once that is done, complete the following steps:
+## Setting up the daemon (Linux host/VPS)
+### Follow the [dependencies](https://github.com/zixxcrypto/zixxcore/wiki/Platform-Specific-Environment-Set-up) guide first. Once that is done, complete the following steps:
 
 	apt-get update 
 	apt-get install nano htop ufw fail2ban -y 
 
-## Retrieving the GNU/Linux wallet and RPC clients:
+### Retrieving the GNU/Linux wallet and RPC clients:
 
 	cd
 	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
@@ -17,7 +18,7 @@ This process can take a few minutes... but once complete, run the command below 
 
 Save this key to a **safe** text file on your **local** machine.
 
-## Preparing the configuration file
+### Preparing the configuration file
 Stop the local Zixx daemon first, since we will be changing the configuration file.
 
 	./zixx-cli stop
@@ -42,7 +43,7 @@ Restart the Zixx daemon. It should load the new configuration entries changed ab
 
 	./zixxd -daemon 
 
-## High-Availability/Restart mechanism
+### High-Availability/Restart mechanism
 To ensure your Masternode restarts with your VPS/Linux machine, a _cron_ entry should be added to your Linux system:
 
 	crontab -e
@@ -56,7 +57,7 @@ Navigate to the bottom of the file and paste the following:
 It's important to add **two blank lines** at the end of the file!
 Save your cron entries by following the previous steps; that is, by pressing Ctrl-O and quit by pressing Ctrl-X
 
-## Optional Step - Verification
+### Optional Step - Verification
 To ensure your Masternode is working as expected, we can use the Linux tool _watch_ to poll the state of the masternode until we confirm it's functional. To do so, we can use the command below:
 
 	watch ./zixx-cli masternode status
@@ -64,7 +65,8 @@ To ensure your Masternode is working as expected, we can use the Linux tool _wat
 Once it shows "Masternode Started", we are live!
 To exit the _watch_ command, press Crtl-c.
 
-####################################
+
+## Setting up the controlling wallet (Windows, MacOS or Linux)
 
 Now on your windows machine, in the masternode tab, unlock your wallet and then hit create masternode.
 
