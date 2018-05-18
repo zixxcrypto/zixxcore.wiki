@@ -10,6 +10,7 @@
 	./zixxd -daemon
 
 This process can take a few minutes... but once complete, run the command below to generate your masternode's private key.
+
 	./zixx-cli masternode genkey
 
 Save this key to a **safe** text file on your **local** machine.
