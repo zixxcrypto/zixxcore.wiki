@@ -17,12 +17,15 @@ Save this key to a **safe** text file on your **local** machine.
 
 ## Preparing the configuration file
 Stop the local Zixx daemon first, since we will be changing the configuration file.
+
 	./zixx-cli stop
 
 Change the Zixx configuration file to add information about your masternode
+
 	nano .zixx/zixx.conf
 
 Once the editor opens, add the following contents:
+
 	masternode=1
 	masternodeprivkey=[THE GEN KEY YOU SAVED]
 	server=1
