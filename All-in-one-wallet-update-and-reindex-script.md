@@ -2,15 +2,25 @@ If you masternode is not paying, then go to your linux vps and run this script. 
 
 > 
 > cd
+
 > killall zixxd
+
 > rm zixxd
+
 > rm zixx-cli 
+
 > cd /root/.zixx
+
 > rm -rf peers.dat banlist.dat mncache.dat blocks mnpayments.dat chainstate governance.dat netfulfilled.dat fee_estimates.dat debug.log db.log
+
 > cd
+
 > wget https://github.com/zixxcrypto/zixxcore/releases/download/v0.16.4/zixxd
+
 > wget https://github.com/zixxcrypto/zixxcore/releases/download/v0.16.4/zixx-cli
+
 > chmod +x zixxd zixx-cli
+
 > ./zixxd -daemon
 
 > watch ./zixx-cli getblockcount
