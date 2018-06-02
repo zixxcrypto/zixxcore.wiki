@@ -7,8 +7,8 @@
 ### Retrieving the GNU/Linux wallet and RPC clients:
 
 	cd
-	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixxd
-	wget https://github.com/zixxcrypto/bin/releases/download/ZIXX-0.16.01/zixx-cli
+	wget https://github.com/zixxcrypto/zixxcore/releases/download/v0.16.4/zixxd
+	wget https://github.com/zixxcrypto/zixxcore/releases/download/v0.16.4/zixx-cli
 	chmod +x zixx{d,-cli}
 	./zixxd -daemon
 
