@@ -7,7 +7,9 @@ You only need to duplicate the ".zixx" folder.
 
 Here is how you can do it.
 
-First stop the first mn. If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.
+First, stop the first masternode. 
+
+**### If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.**
 
 `./zixx-cli stop`
 
@@ -39,7 +41,7 @@ Now it's time to restart the first wallet. To pass any command to the first wall
 So to start the first mn, type:
 `./zixxd -datadir=/root/.zixx01 -config=/root/.zixx01/zixx.conf -daemon`
 
-As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.
+**### As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.**
 
 Now, to set up your second node.
 
@@ -67,7 +69,7 @@ Now you need to set up the .conf file for the new masternodes.
 `nano .zixx02/zixx.conf`
 
 for each of the new .zixx folders, edit the conf files and add the following lines
-add the conf details, including the IP, and unique RPC port. Increment the RPC port by one for each of your masternodes
+add the conf details, including the IP, and unique RPC port. **Increment the RPC port by one for each of your masternodes**
 
 
 `rpcport=50002`
@@ -120,7 +122,7 @@ add the lines:
 
 save and exit nano.
 
-Do this for as other masternodes as you are setting up today. Each one needs its own unique masternode genkey
+Do this for as other masternodes as you are setting up today. **Each one needs its own unique masternode genkey**
 
 Now the second wallet has become a "potential" masternode. 
 start it with : 
