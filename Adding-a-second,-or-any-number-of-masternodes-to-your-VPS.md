@@ -13,8 +13,8 @@ First stop the first mn. If you stop the wallet of an active masternode, you hav
 
 Then you rename the .zixx folder to .zixx01
 
-`cd`
-`mv .zixx .zixx01`
+`cd
+mv .zixx .zixx01`
 
 Next, copy the .zixx01 folder 
 
