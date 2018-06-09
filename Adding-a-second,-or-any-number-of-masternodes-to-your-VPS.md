@@ -9,7 +9,7 @@ Here is how you can do it.
 
 First, stop the first masternode. 
 
-**### If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.**
+#**If you stop the wallet of an active masternode, you have only a few minutes to start it again before you lose you place in the queue, and have to restart the masternode. This happens after about 15-20 minutes. So make sure you have time to finish all of these commands before stopping your masternode.**
 
 `./zixx-cli stop`
 
@@ -41,7 +41,7 @@ Now it's time to restart the first wallet. To pass any command to the first wall
 So to start the first mn, type:
 `./zixxd -datadir=/root/.zixx01 -config=/root/.zixx01/zixx.conf -daemon`
 
-**### As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.**
+#**As long as you completed the above steps within 15 minutes, you do not need to restart the masternode from the controller wallet.**
 
 Now, to set up your second node.
 
