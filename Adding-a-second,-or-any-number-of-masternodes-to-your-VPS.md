@@ -14,6 +14,7 @@ First stop the first mn. If you stop the wallet of an active masternode, you hav
 Then you rename the .zixx folder to .zixx01
 
 `cd
+
 mv .zixx .zixx01`
 
 Next, copy the .zixx01 folder 
@@ -28,6 +29,7 @@ You need to add two lines. The first specifies the IP address that this node sho
 
 
 `bind=123.456.789.000 `
+
 `rpcport=50001`
 
 Now save and exit nano. Hit ctrl + x, then y, then enter.
@@ -45,13 +47,17 @@ first we need to delete some things from .zixx02 that we copied, but don't need.
 
 
 `cd .zixx02`
+
 `rm wallet.dat`
+
 `rm zixx.conf`
+
 `rm backups -r`
 
 Now you can copy .zixx02 as many times as you need to. If you have 4 masternodes to set up (and 4 IPs) type:
 
 `cp -r .zixx02 .zixx03` 
+
 `cp -r .zixx02 .zixx04` 
 
 Do this for as many masternodes as you plan on setting up on this vps.
@@ -65,8 +71,11 @@ add the conf details, including the IP, and unique RPC port. Increment the RPC p
 
 
 `rpcport=50002`
+
 `bind=[your ip address]`
+
 `rpcuser=[your rpc user, make it long and complex, but avoid special characters]`
+
 `rpcpassword=[your rpc password, make it long and complex, but avoid special characters]`
 
 Save and exit nano as before:  Hit ctrl + x, then y, then enter.
@@ -74,7 +83,9 @@ Save and exit nano as before:  Hit ctrl + x, then y, then enter.
 Now you start your new wallets. You need to specify which one you are sending commands to remember.
 
 `./zixxd -datadir=/root/.zixx02 -config=/root/.zixx02/zixx.conf -daemon `
+
 `./zixxd -datadir=/root/.zixx03 -config=/root/.zixx03/zixx.conf -daemon `
+
 `./zixxd -datadir=/root/.zixx04 -config=/root/.zixx04/zixx.conf -daemon `
 
 You will need to give them a few minutes to generate their wallets and catch up to the latest block.
@@ -104,6 +115,7 @@ and edit the .conf file
 add the lines:
 
 `masternode=1`
+
 `masternodegenkey=[the key you just saved to notepad]`
 
 save and exit nano.
