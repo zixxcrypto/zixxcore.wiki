@@ -118,7 +118,7 @@ add the lines:
 
 `masternode=1`
 
-`masternodegenkey=[the key you just saved to notepad]`
+`masternodeprivkey=[the key you just saved to notepad]`
 
 save and exit nano.
 
