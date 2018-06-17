@@ -15,9 +15,9 @@ First, stop the first masternode.
 
 Then you rename the .zixx folder to .zixx01
 
-`cd
+`cd`
 
-mv .zixx .zixx01`
+`mv .zixx .zixx01`
 
 Next, copy the .zixx01 folder 
 
